@@ -1,8 +1,12 @@
 package screens
 
 import (
+	"os"
+	"os/exec"
+
 	tea "github.com/charmbracelet/bubbletea"
 	gss "github.com/charmbracelet/lipgloss"
+	"github.com/moneronodo/sshui/internal/base"
 )
 
 var dropToShell *DropToShell = &DropToShell{}
@@ -25,13 +29,27 @@ func (s *DropToShell) Label() string {
 
 func (s *DropToShell) View() {}
 
+func spawnShell() tea.Msg {
+	s := exec.Command("/bin/bash")
+	s.Stdout = os.Stdout
+	s.Stdin = os.Stdin
+	s.Stderr = os.Stderr
+	err := s.Run()
+	if err != nil {
+		return base.ErrorMsg{
+			Err: err,
+		}
+	}
+	return nil
+}
+
 func (s *DropToShell) Update(msg tea.Msg, m tea.Model) tea.Cmd {
 	switch msg := msg.(type) {
 	case ScreenActiveChangeMsg:
 		if msg.Active {
 			switch msg.Screen.(type) {
 			case *DropToShell:
-				return tea.Quit
+				return spawnShell
 			}
 		}
 	}
