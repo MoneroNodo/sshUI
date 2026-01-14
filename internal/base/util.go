@@ -29,7 +29,7 @@ const (
 type ConfigSavedMsg struct{}
 
 type ErrorMsg struct {
-	err error
+	Err error
 }
 
 func Bool(b bool) string {
