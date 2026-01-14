@@ -47,9 +47,9 @@ func NewLightWallet() *LightWallet {
 var inputAcct, inputKey *ScreenInputField
 
 func (s *LightWallet) Init() tea.Msg {
-	lwsClearnetAddr = NewScreenLabel(fmt.Sprintf(" http://%s:%d", clearnetAddr, lwsPort), gss.Color(base.CBlue))
-	lwsOnionAddr = NewScreenLabel(fmt.Sprintf(" http://%s:%d", onionAddr, lwsPort), gss.Color(base.CBlue))
-	lwsI2pAddr = NewScreenLabel(fmt.Sprintf(" http://%s:%d", i2pAddr, lwsPort), gss.Color(base.CBlue))
+	lwsClearnetAddr = NewScreenLabel(fmt.Sprintf(" http://%s:%d", clearnetAddr, lwsPort), gss.Color(base.SData))
+	lwsOnionAddr = NewScreenLabel(fmt.Sprintf(" http://%s:%d", onionAddr, lwsPort), gss.Color(base.SData))
+	lwsI2pAddr = NewScreenLabel(fmt.Sprintf(" http://%s:%d", i2pAddr, lwsPort), gss.Color(base.SData))
 
 	inputAcct = NewScreenInputField("", "Primary address", gss.Color(base.CWhite))
 	inputKey = NewScreenInputField("", "Private view key", gss.Color(base.CWhite))
@@ -70,22 +70,22 @@ func (s *LightWallet) Init() tea.Msg {
 
 	lwsInfoPane = NewScreenPane(
 		"Connection Info",
-		gss.Color(base.CPurple),
+		gss.Color(base.STitle),
 		NewScreenLabel("Clearnet", gss.Color(base.CWhite)),
 		lwsClearnetAddr,
 		NewScreenLabel("Tor", gss.Color(base.CWhite)),
 		lwsOnionAddr,
 		NewScreenLabel("I2P", gss.Color(base.CWhite)),
 		lwsI2pAddr,
-		NewScreenHr(90, gss.Color(base.CBrightBlack)),
+		NewScreenHr(90, gss.Color(base.SHorRule)),
 		inputAcct,
 		inputKey,
 		lwsAddWalletButton,
 	)
 
 	lwsAccountsPane = NewScreenPane(
-		"Active Accounts",
-		gss.Color(base.CGreen),
+		"Registered Accounts",
+		gss.Color(base.STitle),
 	)
 
 	UpdateAccounts()
@@ -97,14 +97,14 @@ func (s *LightWallet) Init() tea.Msg {
 func newLwsAccountButton(l lws.LwsAccount) *ScreenButton {
 	var b *ScreenButton
 	if l.Status == lws.LwsAccountActive {
-		b = NewScreenButton("Deactivate", gss.Color(base.CBlue),
+		b = NewScreenButton("Deactivate", gss.Color(base.SButton),
 			func(sb *ScreenButton) tea.Cmd {
 				i_lws.DeactivateAccount(l.Address)
 				UpdateAccounts()
 				return nil
 			})
 	} else {
-		b = NewScreenButton("Activate", gss.Color(base.CBlue),
+		b = NewScreenButton("Activate", gss.Color(base.SButton),
 			func(sb *ScreenButton) tea.Cmd {
 				i_lws.ReactivateAccount(l.Address)
 				UpdateAccounts()
@@ -191,13 +191,13 @@ func UpdateAccounts() {
 	}
 	lwsAccountsPane.Items = nil
 	lwsAccountsPane.Items = append(lwsAccountsPane.Items,
-		NewScreenLabel("Active", gss.Color(base.CBrightGreen)),
+		NewScreenLabel("Active", gss.Color(base.SData)),
 	)
 	for _, a := range lwsAccounts.Active {
 		lwsAccountsPane.Items = append(lwsAccountsPane.Items, newLwsAccountButton(a))
 	}
 	lwsAccountsPane.Items = append(lwsAccountsPane.Items,
-		NewScreenLabel("Inactive", gss.Color(base.CBrightRed)),
+		NewScreenLabel("Inactive", gss.Color(base.SData)),
 	)
 	for _, a := range lwsAccounts.Inactive {
 		lwsAccountsPane.Items = append(lwsAccountsPane.Items, newLwsAccountButton(a))

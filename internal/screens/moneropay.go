@@ -135,12 +135,12 @@ func (s *Moneropay) Init() tea.Msg {
 		})
 	moneropayPane.Items = append(moneropayPane.Items,
 		statusLabel,
-		NewScreenHr(90, gss.Color(base.CBrightBlack)),
+		NewScreenHr(90, gss.Color(base.SHorRule)),
 		addrLabel,
 		changeAddrButton,
 		clearAddrButton,
 	)
-	transactionsLabel = NewScreenLabel("", gss.Color(base.CBlue))
+	transactionsLabel = NewScreenLabel("", gss.Color(base.SData))
 	transactionsPane = NewScreenPane("Recent Transactions", gss.Color(base.CBrightAqua),
 		transactionsLabel,
 	)
@@ -182,7 +182,7 @@ func (s *Moneropay) Update(msg tea.Msg, m tea.Model) tea.Cmd {
 				statusLabel.label = mpayStatusStyle.Foreground(gss.Color(base.CBrightYellow)).
 					Render(str)
 			case 0:
-				statusLabel.label = mpayStatusStyle.Foreground(gss.Color(base.CRed)).
+				statusLabel.label = mpayStatusStyle.Foreground(gss.Color(base.CBrightRed)).
 					Render("dead")
 
 			}

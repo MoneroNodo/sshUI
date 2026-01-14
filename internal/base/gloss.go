@@ -23,6 +23,23 @@ const (
 	CWhite        = "15"
 )
 
+const (
+	SAddr = CGray // Monero addresses
+	SUri = CBrightRed // generic URLs/URIs
+	SBorderUnsel = CGray
+	SBorderSel = CWhite
+	STitle = CWhite
+	SData = CGray
+	SInputSel = CRed
+	SInputUnsel = CGray
+	SButton = CBrightRed
+	SToggle = SButton
+	SDisabled = CGray
+	SDashboardLabels = CWhite
+	SDashboardData = CGray
+	SHorRule = CGray
+)
+
 type Styles struct {
 	Border      gss.Color
 	TabArea     gss.Style // tabs area
@@ -41,7 +58,7 @@ func InitStyles(size, w, h, items float64) *Styles {
 	if h <= 0 {
 		h = 1
 	}
-	st.Border = gss.Color(CBrightBlack)
+	st.Border = gss.Color(SHorRule)
 	st.Tabs = gss.NewStyle().Foreground(gss.Color(CWhite))
 	st.TabsHg = gss.NewStyle().Foreground(gss.Color(CBlack)).Background(gss.Color(CGray))
 	st.TabArea = gss.NewStyle().PaddingRight(2)

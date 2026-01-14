@@ -68,7 +68,7 @@ func NewDashboard() *Dashboard {
 func (s *Dashboard) Init() tea.Msg {
 	var (
 		height = 9
-		color  = "3"
+		color  = base.SData
 	)
 	hardwareText = NewScreenLabel("", gss.Color(color))
 	serviceText = NewScreenLabel("", gss.Color(color))
@@ -77,9 +77,9 @@ func (s *Dashboard) Init() tea.Msg {
 	serviceText.Style = serviceText.Style.Height(height)
 	nodeText.Style = nodeText.Style.Height(height)
 
-	hardwarePane = NewScreenPane("Hardware", gss.Color(base.CPurple))
-	servicePane = NewScreenPane("Services", gss.Color(base.CPurple))
-	nodePane = NewScreenPane("Node Status", gss.Color(base.CPurple))
+	hardwarePane = NewScreenPane("Hardware", gss.Color(base.STitle))
+	servicePane = NewScreenPane("Services", gss.Color(base.STitle))
+	nodePane = NewScreenPane("Node Status", gss.Color(base.STitle))
 	hardwarePane.Items = append(hardwarePane.Items, hardwareText)
 	servicePane.Items = append(servicePane.Items, serviceText)
 	nodePane.Items = append(nodePane.Items, nodeText)
@@ -132,14 +132,16 @@ func (s *Dashboard) View() {
 	}
 	nodeText.label = gss.JoinHorizontal(
 		gss.Top,
-		labelInner.Render(s.getSyncStatus()+`
+		labelInner.Foreground(gss.Color(base.SDashboardLabels)).
+			Render(s.getSyncStatus()+`
 Block height
 Version
 Out peers
 In  peers
 Update
 Network`),
-		labelInner.Render(fmt.Sprintf(
+		labelInner.Foreground(gss.Color(base.SDashboardData)).
+			Render(fmt.Sprintf(
 			`
 : %d
 : %s
@@ -157,13 +159,13 @@ Network`),
 	)
 	hardwareText.label = gss.JoinHorizontal(
 		gss.Top,
-		labelInner.Render(`CPU
+		labelInner.Foreground(gss.Color(base.SDashboardLabels)).Render(`CPU
 Temperature
 RAM
 Blockchain
 Storage
 Uptime`),
-		labelInner.Render(fmt.Sprintf(
+		labelInner.Foreground(gss.Color(base.SDashboardData)).Render(fmt.Sprintf(
 			`: %.1f Ghz (%.0f%%)
 : %.0f°C
 : %.1f/%.1f GB (%.0f%%)
@@ -186,12 +188,12 @@ Uptime`),
 		)))
 	serviceText.label = gss.JoinHorizontal(
 		gss.Top,
-		labelInner.Render(`Node
+		labelInner.Foreground(gss.Color(base.SDashboardLabels)).Render(`Node
 Tor
 I2P
 LWS
 MoneroPay`),
-		labelInner.Render(fmt.Sprintf(
+		labelInner.Foreground(gss.Color(base.SDashboardData)).Render(fmt.Sprintf(
 			`: %s
 : %s
 : %s

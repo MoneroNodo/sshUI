@@ -197,8 +197,8 @@ func (m model) renderTabs(col gss.Color) string {
 	return gss.JoinVertical(gss.Left, sb...)
 }
 
-const colActive = gss.Color(base.CWhite)
-const colInactive = gss.Color(base.CGray)
+const colActive = gss.Color(base.SBorderSel)
+const colInactive = gss.Color(base.SBorderUnsel)
 
 func (m model) View() string {
 	if m.width <= 0 || m.height <= 0 {
@@ -225,7 +225,7 @@ func (m model) View() string {
 	m.screens[m.current].View()
 	for _, i := range m.screens[m.current].Items() {
 		if i.IsFocus() {
-			it = append(it, m.styles.ContentItem.Foreground(cont).BorderForeground(i.GetColor()).Render(i.Render()))
+			it = append(it, m.styles.ContentItem.Foreground(cont).BorderForeground(colActive).Render(i.Render()))
 		} else {
 			it = append(it, m.styles.ContentItem.Foreground(cont).BorderForeground(colInactive).Render(i.Render()))
 		}

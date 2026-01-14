@@ -228,9 +228,8 @@ func NewScreenInputField(text string, placeholder string, color gss.Color) *Scre
 	si.Delegate.Width = 40
 	si.Delegate.Placeholder = placeholder
 	si.SetColor(color)
-	si.Delegate.TextStyle = gss.NewStyle().Foreground(gss.Color(base.CGray))
-	si.Delegate.TextStyle = gss.NewStyle().Foreground(gss.Color(base.CWhite))
-	si.StyleDisabled = gss.NewStyle().Foreground(gss.Color(base.CBrightBlack))
+	si.Delegate.TextStyle = gss.NewStyle().Foreground(gss.Color(base.STitle))
+	si.StyleDisabled = gss.NewStyle().Foreground(gss.Color(base.SData))
 	si.enabled = true
 	return si
 }
@@ -304,10 +303,11 @@ type ScreenToggle struct {
 func NewScreenToggle(label string, color gss.Color, action ScreenToggleAction) *ScreenToggle {
 	sb := new(ScreenToggle)
 	sb.label = label
-	sb.SetColor(color)
-	sb.StyleFocus = gss.NewStyle().Foreground(gss.Color(base.CWhite))
-	sb.StyleLabel = gss.NewStyle().Foreground(gss.Color(base.CGray))
-	sb.StyleDisabled = gss.NewStyle().Foreground(gss.Color(base.CBrightBlack))
+	// sb.SetColor(color)
+	sb.SetColor(base.SToggle)
+	sb.StyleFocus = gss.NewStyle().Foreground(gss.Color(base.STitle))
+	sb.StyleLabel = gss.NewStyle().Foreground(gss.Color(base.STitle))
+	sb.StyleDisabled = gss.NewStyle().Foreground(gss.Color(base.SData))
 	sb.Action = action
 	sb.enabled = true
 	return sb
@@ -382,7 +382,8 @@ type ScreenButton struct {
 func NewScreenButton(label string, color gss.Color, action ScreenButtonAction) *ScreenButton {
 	sb := new(ScreenButton)
 	sb.label = label
-	sb.SetColor(color)
+	// sb.SetColor(color)
+	sb.SetColor(base.SButton)
 	sb.StyleFocus = gss.NewStyle().Foreground(gss.Color(base.CWhite))
 	sb.StyleLabel = gss.NewStyle().Foreground(gss.Color(base.CGray))
 	sb.StyleDisabled = gss.NewStyle().Foreground(gss.Color(base.CBrightBlack))

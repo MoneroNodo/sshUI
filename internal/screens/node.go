@@ -134,26 +134,26 @@ func (s *Node) Init() tea.Msg {
 	onionAddr, _ = base.GetVal("tor_address").(string)
 	i2pAddr, _ = base.GetVal("i2p_address").(string)
 
-	clearnetLabel = NewScreenLabel(fmt.Sprintf("%s:%d", clearnetAddr, nodePort), gss.Color(base.CPurple))
-	onionLabel = NewScreenLabel(fmt.Sprintf("%s:%d", onionAddr, nodePort), gss.Color(base.CPurple))
-	i2pLabel = NewScreenLabel(fmt.Sprintf("%s:%d", i2pAddr, nodePort), gss.Color(base.CPurple))
+	clearnetLabel = NewScreenLabel(fmt.Sprintf("%s:%d", clearnetAddr, nodePort), gss.Color(base.SAddr))
+	onionLabel = NewScreenLabel(fmt.Sprintf("%s:%d", onionAddr, nodePort), gss.Color(base.SAddr))
+	i2pLabel = NewScreenLabel(fmt.Sprintf("%s:%d", i2pAddr, nodePort), gss.Color(base.SAddr))
 
 	clearnetPane = NewScreenPane(
 		"Clearnet",
-		gss.Color(base.CBlue),
+		gss.Color(base.STitle),
 		clearnetLabel,
 		hiddenRpcToggle,
 	)
 	onionPane = NewScreenPane(
 		"Tor",
-		gss.Color(base.CBlue),
+		gss.Color(base.STitle),
 		onionLabel,
 		torToggle,
 		torAllToggle,
 	)
 	i2pPane = NewScreenPane(
 		"I2P",
-		gss.Color(base.CBlue),
+		gss.Color(base.STitle),
 		i2pLabel,
 		i2pToggle,
 	)

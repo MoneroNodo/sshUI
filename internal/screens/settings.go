@@ -71,8 +71,8 @@ func (s *Settings) Init() tea.Msg {
 		})
 
 	settingsDataPane = NewScreenPane(
-		"Data",
-		gss.Color(base.CBrightAqua),
+		"Bandwidth",
+		gss.Color(base.SData),
 		inPeerButton,
 		outPeerButton,
 		upSpeedButton,
@@ -80,11 +80,11 @@ func (s *Settings) Init() tea.Msg {
 	)
 	settingsPrivacyPane = NewScreenPane(
 		"Privacy",
-		gss.Color(base.CBrightPurple),
+		gss.Color(base.SData),
 		privateRPCToggle,
 		rpcUserButton,
 		rpcPassButton,
-		NewScreenHr(20, gss.Color(base.CBrightBlack)),
+		NewScreenHr(20, gss.Color(base.SHorRule)),
 		banlistButton,
 	)
 	s.items = append(s.items, settingsDataPane, settingsPrivacyPane)

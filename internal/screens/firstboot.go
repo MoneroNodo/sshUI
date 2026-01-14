@@ -31,7 +31,7 @@ func NewFirstBoot() *FirstBoot {
 }
 
 func pwdField(lab string) *ScreenInputField {
-	p := NewScreenInputField("", lab, gss.Color(base.CBrightBlack))
+	p := NewScreenInputField("", lab, gss.Color(base.SData))
 	p.Delegate.Width = 24
 	p.Delegate.EchoMode = textinput.EchoPassword
 	p.Delegate.EchoCharacter = '•'
