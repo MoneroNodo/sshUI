@@ -195,7 +195,7 @@ func (s *Moneropay) View() {
 	if !s.init {
 		return
 	}
-	var sb strings.Builder
+	sb := new(strings.Builder)
 	for _, t := range transactions {
 		var st = gss.Style{}
 		if t.Complete {
@@ -204,26 +204,26 @@ func (s *Moneropay) View() {
 			st = mpayTxAddrIncomplStyle
 		}
 		if t.Queried {
-			sb.WriteString(fmt.Sprintf("%s\n %s/%s XMR   %s\n",
+			fmt.Fprintf(sb,"%s\n %s/%s XMR   %s\n",
 				st.Render(shorthandAddress(t.Subaddress, 4, 4)),
 				mpayTxAmountStyle.Render(fmt.Sprintf("%.4f", float64(t.Covered.Unlocked)*float64(10e-12))),
 				mpayTxAmountStyle.Render(fmt.Sprintf("%.4f", float64(t.Expected)*float64(10e-12))),
 				base.UnixTime(t.CreatedAt.Unix()),
-			))
+			)
 			for _, t := range t.TxIds {
-				sb.WriteString(fmt.Sprintf("%s %s  %s XMR\n",
+				fmt.Fprintf(sb, "%s %s  %s XMR\n",
 					t.TxHash,
 					base.UnixTime(t.Timestamp.Unix()),
 					mpayTxAmountStyle.Render(fmt.Sprintf("%.4f", float64(t.Amount)*float64(10e-12))),
-				))
+				)
 			}
 			sb.WriteString("\n")
 		} else {
-			sb.WriteString(fmt.Sprintf("%s\n ?/%s XMR   %s\n\n",
+			fmt.Fprintf(sb, "%s\n ?/%s XMR   %s\n\n",
 				mpayTxAddrStyle.Render(shorthandAddress(t.Subaddress, 4, 4)),
 				mpayTxAmountStyle.Render(fmt.Sprintf("%.4f", float64(t.Expected)*float64(10e-12))),
 				base.UnixTime(t.CreatedAt.Unix()),
-			))
+			)
 		}
 	}
 	transactionsLabel.label = sb.String()
