@@ -15,10 +15,13 @@ var (
 	downSpeedButton *ScreenButton
 	rpcUserButton   *ScreenButton
 	rpcPassButton   *ScreenButton
-	banlistButton   *ScreenButton
 
+	boogToggle          *ScreenToggle
+	dnsToggle           *ScreenToggle
+	guixmrToggle        *ScreenToggle
 	settingsDataPane    *ScreenPane
 	settingsPrivacyPane *ScreenPane
+	settingsBanlistPane *ScreenPane
 
 	privateRPCToggle *ScreenToggle
 )
@@ -52,23 +55,10 @@ func (s *Settings) Init() tea.Msg {
 	privateRPCToggle = newToggle("RPC Authentication", "rpc_enabled")
 	rpcUserButton = newInputStrBtn("RPC Username", "rpcu", false)
 	rpcPassButton = newInputStrBtn("RPC Password", "rpcp", true)
-	banlistButton = NewScreenButton("Banlist Settings", gss.Color(base.CBrightYellow),
-		func(sb *ScreenButton) tea.Cmd {
-			var (
-				boogToggle   = newBanlistToggle("Boog900", "boog900")
-				dnsToggle    = newBanlistToggle("DNS", "dns")
-				guixmrToggle = newBanlistToggle("gui.xmr.pm", "gui-xmr-pm")
-			)
-			AddPopup(NewDefaultPopupOK("Banlist Settings", "", gss.Color(base.CBrightYellow),
-				func(sb *ScreenButton) tea.Cmd {
-					return nil
-				},
-				boogToggle,
-				dnsToggle,
-				guixmrToggle,
-			))
-			return nil
-		})
+
+	boogToggle = newBanlistToggle("Boog900", "boog900")
+	dnsToggle = newBanlistToggle("DNS", "dns")
+	guixmrToggle = newBanlistToggle("gui.xmr.pm", "gui-xmr-pm")
 
 	settingsDataPane = NewScreenPane(
 		"Bandwidth",
@@ -78,16 +68,22 @@ func (s *Settings) Init() tea.Msg {
 		upSpeedButton,
 		downSpeedButton,
 	)
+	settingsBanlistPane = NewScreenPane(
+		"Banlists",
+		gss.Color(base.SData),
+		boogToggle,
+		dnsToggle,
+		guixmrToggle,
+	)
 	settingsPrivacyPane = NewScreenPane(
 		"Privacy",
 		gss.Color(base.SData),
 		privateRPCToggle,
+		NewScreenHr(20, gss.Color(base.SHorRule)),
 		rpcUserButton,
 		rpcPassButton,
-		NewScreenHr(20, gss.Color(base.SHorRule)),
-		banlistButton,
 	)
-	s.items = append(s.items, settingsDataPane, settingsPrivacyPane)
+	s.items = append(s.items, settingsDataPane, settingsPrivacyPane, settingsBanlistPane)
 	s.init = true
 	return nil
 }
@@ -142,4 +138,3 @@ func (s *Settings) ItemWidth() int {
 func (s *Settings) Vertical() bool {
 	return false
 }
-
