@@ -1,17 +1,17 @@
 package screens
 
 import (
-	"os"
-	"os/exec"
+	// "fmt"
 
 	tea "github.com/charmbracelet/bubbletea"
 	gss "github.com/charmbracelet/lipgloss"
-	"github.com/moneronodo/sshui/internal/base"
 )
 
 var dropToShell *DropToShell = &DropToShell{}
 
 type DropToShell struct {
+	init    bool
+	items   []ScreenItem
 	current int
 }
 
@@ -29,27 +29,13 @@ func (s *DropToShell) Label() string {
 
 func (s *DropToShell) View() {}
 
-func spawnShell() tea.Msg {
-	s := exec.Command("/bin/bash")
-	s.Stdout = os.Stdout
-	s.Stdin = os.Stdin
-	s.Stderr = os.Stderr
-	err := s.Run()
-	if err != nil {
-		return base.ErrorMsg{
-			Err: err,
-		}
-	}
-	return nil
-}
-
 func (s *DropToShell) Update(msg tea.Msg, m tea.Model) tea.Cmd {
 	switch msg := msg.(type) {
 	case ScreenActiveChangeMsg:
 		if msg.Active {
 			switch msg.Screen.(type) {
 			case *DropToShell:
-				return spawnShell
+				return tea.Quit
 			}
 		}
 	}
@@ -57,7 +43,7 @@ func (s *DropToShell) Update(msg tea.Msg, m tea.Model) tea.Cmd {
 }
 
 func (s *DropToShell) Items() []ScreenItem {
-	return []ScreenItem{}
+	return s.items
 }
 
 func (s *DropToShell) Current() *int {
@@ -65,27 +51,27 @@ func (s *DropToShell) Current() *int {
 }
 
 func (s *DropToShell) Next() tea.Msg {
-	return nil
+	return UpdateFocus(s, 1)
 }
 
 func (s *DropToShell) Prev() tea.Msg {
-	return nil
+	return UpdateFocus(s, -1)
 }
 
 func (s *DropToShell) Interact(m tea.Model) tea.Cmd {
-	return tea.Quit
+	return nil
 }
 
 func (s *DropToShell) PosVertical() gss.Position {
-	return 0
+	return gss.Position(0.8)
 }
 
 func (s *DropToShell) PosHorizontal() gss.Position {
-	return 0
+	return gss.Center
 }
 
 func (s *DropToShell) ItemWidth() int {
-	return 0
+	return 8
 }
 
 func (s *DropToShell) Vertical() bool {
